@@ -1,171 +1,131 @@
-  <div id="sec-booking" class="box hidden">
-    <h2 style="font-size:1.1rem;border-bottom:2px solid #f1f5f9;padding-bottom:10px">कस्टमर और लोकेशन विवरण</h2>
-    <div class="f-grid">
-      <div><label>कस्टमर का नाम *</label><input type="text" id="cname" placeholder="उदा. राहुल शर्मा"></div>
-      <div><label>मोबाइल / WhatsApp नंबर *</label><input type="tel" id="cphone" placeholder="10 अंकों का नंबर"></div>
-      <div><label>सर्विस की तारीख (कल या बाद की) *</label><input type="date" id="sdate"></div>
-      <div>
-        <label>लखनऊ का क्षेत्र (Area) *</label>
-        <select id="area" onchange="calc()">
-          <option value="0">Alambagh (0 km - No Fuel Charge)</option>
-          <option value="0">Krishna Nagar (3 km - No Fuel Charge)</option>
-          <option value="0">Transport Nagar (4 km - No Fuel Charge)</option>
-          <option value="0">Ashiyana / LDA Colony (4.5 km - No Fuel Charge)</option>
-          <option value="0">Charbagh / Husainganj (5 km - No Fuel Charge)</option>
-          <option value="100">Gomti Nagar (14 km - ₹100 Fuel Charge)</option>
-          <option value="100">Indira Nagar (15 km - ₹100 Fuel Charge)</option>
-          <option value="100">Aliganj / Jankipuram (16 km - ₹100 Fuel Charge)</option>
-          <option value="100">Hazratganj / Mahanagar (9 km - ₹100 Fuel Charge)</option>
-          <option value="100">Rajajipuram / Chowk (8 km - ₹100 Fuel Charge)</option>
-          <option value="100">Other Lucknow Area (&gt;5.5 km - ₹100 Fuel Charge)</option>
-        </select>
-      </div>
-    </div>
-    <div><label>पूरा पता (House No, Street, Landmark)</label><textarea id="caddr" rows="2" placeholder="पूरा पता लिखें..."></textarea></div>
-    <div class="gps">
-      <div><p style="font-size:.82rem;font-weight:700;color:#1e3a8a">📍 ग्राहक की लाइव GPS लोकेशन</p><p id="gps-st" style="font-size:.76rem;color:#475569">लोकेशन पिन करने के लिए बटन दबाएं</p></div>
-      <button type="button" onclick="getGPS()" class="btn-s">GPS लोकेशन लें</button>
-    </div>
-    <div class="sum">
-      <div class="s-row"><span>सर्विस चार्ज:</span><strong id="s-base">₹500</strong></div>
-      <div class="s-row"><span>फ्यूल चार्ज (&gt;5.5 km from Alambagh):</span><strong id="s-fuel">₹0</strong></div>
-      <div class="s-row s-tot"><span>कुल देय राशि (Total):</span><span id="s-tot">₹500</span></div>
-    </div>
-    <button onclick="makeBill()" class="btn btn-g">बुकिंग कन्फर्म करें और डिजिटल बिल बनाएं 📄</button>
-  </div>
-
-  <div id="sec-invoice" class="hidden">
-    <div class="box">
-      <div class="inv-h">
-        <div class="brand">
-          <div class="logo-box" id="i-logo" style="border:1px solid #cbd5e1">
-            <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="24" r="10" fill="#F59E0B"/><rect x="14" y="34" width="36" height="20" rx="4" fill="#1D4ED8"/></svg>
-          </div>
-          <div>
-            <h2 style="font-size:1.1rem;color:#1e3a8a">Lucknow Solar Cleaning Service</h2>
-            <p style="font-size:.76rem;color:#64748b">566/29gha Jai Prakash Nagar, Alambagh, Lucknow</p>
-            <p style="font-size:.76rem;color:#64748b">Mob: +91 7007888944</p>
-          </div>
-        </div>
-        <div style="text-align:right">
-          <span class="badge b-blue" style="position:static">DIGITAL BILL</span>
-          <p id="i-no" style="font-size:.8rem;font-weight:700;margin-top:6px">INV-#1001</p>
-          <p id="i-date" style="font-size:.75rem;color:#64748b">Date: --</p>
-        </div>
-      </div>
-      <div class="f-grid" style="font-size:.82rem">
-        <div>
-          <p style="color:#94a3b8;font-weight:700">BILL TO:</p>
-          <p id="i-cname" style="font-weight:800;font-size:.95rem">--</p>
-          <p id="i-cphone">--</p>
-          <p id="i-caddr">--</p>
-          <p id="i-gps" style="margin-top:4px"></p>
-        </div>
-        <div style="text-align:right">
-          <p style="color:#94a3b8;font-weight:700">SERVICE SCHEDULE:</p>
-          <p id="i-sdate" style="font-weight:800;color:#1e3a8a">--</p>
-          <p style="color:#b45309;font-weight:700;margin-top:4px">Call Confirmation: After 7:00 PM</p>
-        </div>
-      </div>
-      <table>
-        <thead><tr><th>विवरण (Description)</th><th style="text-align:right">राशि (Amount)</th></tr></thead>
-        <tbody>
-          <tr><td id="i-plan">Solar Cleaning Service</td><td id="i-base" style="text-align:right;font-weight:700">₹500</td></tr>
-          <tr><td id="i-area">Fuel / Conveyance Charge</td><td id="i-fuel" style="text-align:right;font-weight:700">₹0</td></tr>
-          <tr style="background:#eff6ff;font-weight:800;color:#1e3a8a;font-size:1rem"><td>कुल राशि (Grand Total)</td><td id="i-tot" style="text-align:right">₹500</td></tr>
-        </tbody>
-      </table>
-      <div class="qr-box">
-        <div style="font-size:.82rem;line-height:1.5">
-          <p style="font-weight:800">💳 ऑनलाइन पेमेंट (UPI / QR)</p>
-          <p>Bank: <strong>Union Bank of India</strong></p>
-          <p>UPI ID: <strong style="color:#1d4ed8;font-family:monospace">7007888944@uboi</strong></p>
-          <p style="font-size:.74rem;color:#64748b">किसी भी UPI ऐप से स्कैन करें।</p>
-        </div>
-        <img id="qr" src="" alt="UPI QR" style="width:95px;height:95px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:4px">
-      </div>
-    </div>
-    <div class="act-grid no-print">
-      <button onclick="sendWA('company')" class="btn btn-g">📲 कंपनी को भेजें (7007888944)</button>
-      <button onclick="sendWA('customer')" class="btn btn-t">💬 कस्टमर को बिल भेजें</button>
-      <button onclick="window.print()" class="btn btn-d">🖨️ PDF डाउनलोड / प्रिंट</button>
-    </div>
-  </div>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucknow Solar Cleaning Service</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(135deg,#dbeafe,#f8fafc,#fef3c7);min-height:100vh;color:#1e293b;padding-bottom:40px}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a,#b45309);color:#fff;padding:15px 20px;box-shadow:0 8px 20px rgba(0,0,0,.3);border-bottom:3px solid #f59e0b;position:sticky;top:0;z-index:99}
+.hin{max-width:880px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.lbox{width:48px;height:48px;border-radius:12px;background:#fff;padding:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.lbox img,.lbox svg{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.up{background:rgba(255,255,255,.2);border:1px solid #fff;color:#fff;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+.wrap{max-width:880px;margin:18px auto;padding:0 14px}
+.tabs{display:flex;gap:8px;background:#fff;padding:6px;border-radius:15px;box-shadow:0 6px 15px rgba(0,0,0,.08);margin-bottom:16px}
+.tbtn{flex:1;padding:11px 6px;border:0;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;background:0;color:#475569}
+.tbtn.act{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.4),0 3px 0 #0f172a}
+.note{background:#fef3c7;border-left:5px solid #f59e0b;padding:11px 14px;border-radius:10px;font-size:13px;color:#92400e;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin:12px 0 20px}
+.card{background:#fff;border-radius:18px;padding:18px;position:relative;cursor:pointer;border:2px solid #e2e8f0;box-shadow:0 10px 20px rgba(0,0,0,.07),0 5px 0 #cbd5e1;transition:.2s}
+.card.sel{border-color:#2563eb;background:#eff6ff;box-shadow:0 12px 24px rgba(37,99,235,.22),0 6px 0 #1d4ed8;transform:translateY(-3px)}
+.bdg{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;background:#dbeafe;color:#1e40af}
+.ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px;color:#fff}
+.pr{font-size:24px;font-weight:800;color:#0f172a;margin:5px 0}
+.pr span{font-size:13px;font-weight:500;color:#64748b}
+.btn{width:100%;padding:14px;border:0;border-radius:13px;font-size:15px;font-weight:700;color:#fff;cursor:pointer}
+.bp{background:linear-gradient(135deg,#2563eb,#1e3a8a);box-shadow:0 6px 15px rgba(29,78,216,.35),0 4px 0 #0f172a}
+.bg{background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 6px 15px rgba(16,185,129,.35),0 4px 0 #064e3b}
+.bt{background:linear-gradient(135deg,#0d9488,#115e59);box-shadow:0 6px 15px rgba(13,148,136,.35),0 4px 0 #134e4a}
+.bd{background:#334155;box-shadow:0 6px 15px rgba(15,23,42,.3),0 4px 0 #0f172a}
+.box{background:#fff;border-radius:18px;padding:20px;box-shadow:0 12px 25px rgba(0,0,0,.08),0 4px 0 #e2e8f0;margin-bottom:15px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:2px solid #e2e8f0;font-size:14px;background:#f8fafc;outline:0}
+.gps{background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin:12px 0;gap:10px;flex-wrap:wrap}
+.bs{background:#1d4ed8;color:#fff;border:0;padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+.sum{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;padding:14px;margin:12px 0}
+.sr{display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px}
+.st{border-top:2px solid #cbd5e1;padding-top:8px;margin-top:6px;font-size:17px;font-weight:800;color:#1e3a8a}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th{background:#1e3a8a;color:#fff;padding:9px;text-align:left}
+td{padding:10px 9px;border-bottom:1px solid #e2e8f0}
+.qrb{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:12px;gap:10px;flex-wrap:wrap}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.hid{display:none!important}
+@media print{.np{display:none!important}body{background:#fff;padding:0}.box{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header class="np">
+<div class="hin">
+<div class="brand">
+<div class="lbox" id="hl"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="22" r="10" fill="#F59E0B"/><rect x="14" y="34" width="36" height="20" rx="4" fill="#1D4ED8"/></svg></div>
+<div><h1 style="font-size:18px;font-weight:800">Lucknow Solar Cleaning Service</h1><p style="font-size:12px;color:#fde68a">📍 Alambagh, Lucknow | 📞 7007888944</p></div>
 </div>
-<script>
-let plan='3kw',pTitle='Up to 3kW Solar Cleaning (Fixed)',base=500,fuel=0,tot=500,gps='';
-window.onload=function(){
-  const t=new Date();t.setDate(t.getDate()+1);
-  const m=t.toISOString().split('T')[0];
-  const d=document.getElementById('sdate');d.min=m;d.value=m;
-  calc();
-};
-function goTab(t){
-  ['services','booking','invoice'].forEach(x=>{
-    document.getElementById('sec-'+x).classList.add('hidden');
-    document.getElementById('tab-'+x).classList.remove('active');
-  });
-  document.getElementById('sec-'+t).classList.remove('hidden');
-  document.getElementById('tab-'+t).classList.add('active');
-}
-function pickPlan(p,pr,ti){
-  plan=p;pTitle=ti;
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));
-  document.getElementById('c-'+p).classList.add('sel');
-  const pb=document.getElementById('p-box'),an=document.getElementById('a-note');
-  if(p==='above3kw'||p==='annual'){pb.classList.remove('hidden');an.classList.toggle('hidden',p!=='annual')}
-  else{pb.classList.add('hidden')}
-  calc();
-}
-function calc(){
-  const n=parseInt(document.getElementById('p-count').value)||1;
-  fuel=parseInt(document.getElementById('area').value)||0;
-  if(plan==='3kw'){base=500}
-  else if(plan==='above3kw'){base=n*100;pTitle='Above 3kW Solar Cleaning ('+n+' Panels x ₹100)'}
-  else if(plan==='annual'){base=n<=6?5000:(n*100*10);pTitle='Annual Plan: 12 Cleanings ('+n+' Panels - Pay for 10, 2 Free)'}
-  tot=base+fuel;
-  document.getElementById('s-base').innerText='₹'+base;
-  document.getElementById('s-fuel').innerText='₹'+fuel;
-  document.getElementById('s-tot').innerText='₹'+tot;
-}
-function getGPS(){
-  const st=document.getElementById('gps-st');
-  if(!navigator.geolocation){st.innerText='GPS सपोर्ट नहीं है।';return}
-  st.innerText='लोकेशन निकाली जा रही है...';
-  navigator.geolocation.getCurrentPosition(p=>{
-    gps='https://google.com;
-    st.innerHTML='<span style="color:#059669;font-weight:700">✓ लोकेशन सेव हो गई!</span>';
-  },()=>{st.innerText='लोकेशन की अनुमति नहीं मिली, कृपया पता लिख दें।'});
-}
-function upLogo(e){
-  const f=e.target.files[0];
-  if(f){const r=new FileReader();r.onload=ev=>{const img='<img src="'+ev.target.result+'" alt="Logo">';document.getElementById('h-logo').innerHTML=img;document.getElementById('i-logo').innerHTML=img};r.readAsDataURL(f)}
-}
-function makeBill(){
-  const nm=document.getElementById('cname').value.trim();
-  const ph=document.getElementById('cphone').value.trim();
-  const dt=document.getElementById('sdate').value;
-  const ar=document.getElementById('area').options[document.getElementById('area').selectedIndex].text;
-  const ad=document.getElementById('caddr').value.trim();
-  if(!nm||!ph||!dt){alert('कृपया कस्टमर का नाम, मोबाइल नंबर और तारीख जरूर भरें!');return}
-  document.getElementById('i-no').innerText='INV-#'+Math.floor(1000+Math.random()*9000);
-  document.getElementById('i-date').innerText='Date: '+new Date().toLocaleDateString('en-IN');
-  document.getElementById('i-cname').innerText=nm;
-  document.getElementById('i-cphone').innerText='Mob: '+ph;
-  document.getElementById('i-caddr').innerText=ad?ad+' ('+ar.split('(')[0].trim()+')':ar;
-  document.getElementById('i-sdate').innerText='Service Date: '+dt;
-  document.getElementById('i-plan').innerText=pTitle;
-  document.getElementById('i-base').innerText='₹'+base;
-  document.getElementById('i-area').innerText='Fuel Charge: '+ar;
-  document.getElementById('i-fuel').innerText='₹'+fuel;
-  document.getElementById('i-tot').innerText='₹'+tot;
-  if(gps){document.getElementById('i-gps').innerHTML='<a href="'+gps+'" target="_blank" style="color:#2563eb;font-weight:700">📍 Google Maps Location</a>'}
-  const upi='upi://pay?pa=7007888944@uboi&pn=Lucknow%20Solar%20Cleaning%20Service&am='+tot+'&cu=INR';
-  document.getElementById('qr').src='https://qrserver.com;
-  goTab('invoice');
-}
-function sendWA(who){
-  const nm=document.getElementById('cname').value.trim();
-  const ph=document.getElementById('cphone').value.trim();
-  const dt=document.getElementById('sdate').value;
-  const ad=document.getElementById('i-caddr').innerText;
+<label class="up">📷 Logo बदलें<input type="file" accept="image/*" class="hid" onchange="ul(event)"></label>
+</div>
+</header>
+<div class="wrap">
+<div class="tabs np">
+<button onclick="gt('s')" id="ts" class="tbtn act">1. सर्विस चुनें</button>
+<button onclick="gt('b')" id="tb" class="tbtn">2. बुकिंग डिटेल्स</button>
+<button onclick="gt('i')" id="ti" class="tbtn">3. डिजिटल बिल</button>
+</div>
+<div id="ss">
+<div class="note">ℹ️ <b>बुकिंग नियम:</b> Same-day बुकिंग उपलब्ध नहीं है। बुकिंग के बाद शाम <b>7:00 PM</b> के बाद कॉल पर समय कन्फर्म किया जाएगा।</div>
+<h2 style="font-size:17px">हमारी सर्विसेज चुनें:</h2>
+<div class="g3">
+<div onclick="pp('3kw','Up to 3kW Solar Cleaning (Fixed)')" id="c3" class="card sel">
+<span class="bdg">Popular</span><div class="ico" style="background:#2563eb">☀️</div>
+<h3>3kW तक सोलर सफाई</h3><div class="pr">₹500 <span>/ विजिट</span></div>
+<p style="font-size:13px;color:#475569">ऑन-डिमांड सिंगल विजिट, सॉफ्ट ब्रश और वाटर वॉश के साथ।</p>
+</div>
+<div onclick="pp('ab3','Above 3kW Solar Cleaning (Per Panel)')" id="cab" class="card">
+<div class="ico" style="background:#d97706">⚡</div>
+<h3>3kW से ऊपर (प्रति पैनल)</h3><div class="pr">₹100 <span>/ पैनल</span></div>
+<p style="font-size:13px;color:#475569">बड़े घरेलू या कमर्शियल सोलर प्लांट के लिए प्रति पैनल रेट।</p>
+</div>
+<div onclick="pp('ann','Annual Plan: 12 Cleanings (Pay for 10, 2 Free)')" id="can" class="card">
+<span class="bdg" style="background:#d1fae5;color:#065f46">2 Free!</span><div class="ico" style="background:#059669">📅</div>
+<h3>सालाना प्लान (12 सफाई)</h3><div class="pr">10 के पैसे <span style="color:#059669;font-weight:700">+ 2 फ्री</span></div>
+<p style="font-size:13px;color:#475569">साल में 12 बार सफाई (हर महीने), 2 सर्विस बिल्कुल मुफ्त।</p>
+</div>
+</div>
+<div id="pb" class="box hid">
+<label>कुल सोलर पैनल की संख्या लिखें:</label>
+<input type="number" id="pc" value="10" min="1" oninput="cal()">
+<p id="an" class="hid" style="font-size:12px;color:#059669;margin-top:5px">* 3kW तक ₹5,000 (10x₹500) या बड़े प्लांट पर 10 सर्विस के पैसे में 12 सफाई।</p>
+</div>
+<button onclick="gt('b')" class="btn bp">आगे बढ़ें (बुकिंग करें) ➔</button>
+</div>
+<div id="sb" class="box hid">
+<h2 style="font-size:17px;border-bottom:2px solid #f1f5f9;padding-bottom:8px">कस्टमर और लोकेशन विवरण</h2>
+<div class="fg">
+<div><label>कस्टमर का नाम *</label><input type="text" id="cn" placeholder="उदा. राहुल शर्मा"></div>
+<div><label>मोबाइल / WhatsApp नंबर *</label><input type="tel" id="cp" placeholder="10 अंकों का नंबर"></div>
+<div><label>सर्विस की तारीख (कल या बाद की) *</label><input type="date" id="sd"></div>
+<div><label>लखनऊ का क्षेत्र (Area) *</label>
+<select id="ar" onchange="cal()">
+<option value="0">Alambagh (0 km - No Fuel Charge)</option>
+<option value="0">Krishna Nagar (3 km - No Fuel Charge)</option>
+<option value="0">Transport Nagar (4 km - No Fuel Charge)</option>
+<option value="0">Ashiyana / LDA Colony (4.5 km - No Fuel Charge)</option>
+<option value="0">Charbagh / Husainganj (5 km - No Fuel Charge)</option>
+<option value="100">Gomti Nagar (14 km - ₹100 Fuel Charge)</option>
+<option value="100">Indira Nagar (15 km - ₹100 Fuel Charge)</option>
+<option value="100">Aliganj / Jankipuram (16 km - ₹100 Fuel Charge)</option>
+<option value="100">Hazratganj / Mahanagar (9 km - ₹100 Fuel Charge)</option>
+<option value="100">Rajajipuram / Chowk (8 km - ₹100 Fuel Charge)</option>
+<option value="100">Other Lucknow Area (>5.5 km - ₹100 Fuel Charge)</option>
+</select></div>
+</div>
+<div><label>पूरा पता (House No, Street, Landmark)</label><textarea id="ca" rows="2" placeholder="पूरा पता लिखें..."></textarea></div>
+<div class="gps">
+<div><p style="font-size:13px;font-weight:700;color:#1e3a8a">📍 ग्राहक की लाइव GPS लोकेशन</p><p id="gs" style="font-size:12px;color:#475569">लोकेशन पिन करने के लिए बटन दबाएं</p></div>
+<button type="button" onclick="gg()" class="bs">GPS लोकेशन लें</button>
+</div>
+<div class="sum">
+<div class="sr"><span>सर्विस चार्ज:</span><b id="sb1">₹500</b></div>
+<div class="sr"><span>फ्यूल चार्ज (>5.5 km from Alambagh):</span><b id="sf1">₹0</b></div>
+<div class="sr st"><span>कुल देय राशि (Total):</span><span id="st1">₹500</span></div>
+</div>
+<button onclick="mb()" class="btn bg">बुकिंग कन्फर्म करें और डिजिटल बिल बनाएं 📄</button>
+</div>
+<div id="si" class="hid">
+<div class="box">
+<div style="display:flex;justify-content:space-between;border-bottom:2px solid #e2e8f0;padding-bottom:12px;flex-wrap:wrap;gap:10px">
+<div class="brand">
+<div class="lbox" id="il" style="border:1px solid #cbd5e1"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="22" r="10" fill="#F59E0B"/><rect x="14" y="34" width="36" height="20" rx="4" fill="#1D4ED8"/></svg></div>
