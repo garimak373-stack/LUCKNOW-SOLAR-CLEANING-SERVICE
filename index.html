@@ -1,158 +1,141 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucknow Solar Cleaning Service - 3D Digital App</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-        body { background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #fef3c7 100%); min-height: 100vh; color: #1e293b; padding-bottom: 50px; }
-
-        /* 3D Header */
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #b45309 100%);
-            color: white; padding: 16px 20px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
-            position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #f59e0b;
-        }
-        .header-inner { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .logo-box {
-            width: 52px; height: 52px; border-radius: 14px; background: white; padding: 4px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; overflow: hidden;
-        }
-        .logo-box img, .logo-box svg { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
-        .brand h1 { font-size: 1.2rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-        .brand p { font-size: 0.8rem; color: #fde68a; margin-top: 2px; }
-        .upload-btn {
-            background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-            color: white; padding: 8px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-        }
-
-        /* 3D Tabs */
-        .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-        .tabs {
-            display: flex; gap: 10px; background: rgba(255,255,255,0.9); padding: 8px; border-radius: 18px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08); margin-bottom: 20px;
-        }
-        .tab-btn {
-            flex: 1; padding: 12px 10px; border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
-            cursor: pointer; background: transparent; color: #475569; transition: 0.25s;
-        }
-        .tab-btn.active {
-            background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: white;
-            box-shadow: 0 6px 15px rgba(29, 78, 216, 0.4), 0 3px 0 #0f172a; transform: translateY(-2px);
-        }
-
-        .notice {
-            background: linear-gradient(90deg, #fffbeb, #fef3c7); border-left: 5px solid #f59e0b;
-            padding: 14px 16px; border-radius: 12px; font-size: 0.88rem; color: #92400e; margin-bottom: 20px;
-        }
-
-        /* 3D Cards */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 16px 0 24px; }
-        .card-3d {
-            background: linear-gradient(145deg, #ffffff, #f8fafc); border-radius: 20px; padding: 22px; position: relative; cursor: pointer;
-            border: 2px solid #e2e8f0; box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08), 0 5px 0 #cbd5e1; transition: 0.25s;
-        }
-        .card-3d:hover { transform: translateY(-5px); }
-        .card-3d.selected {
-            border-color: #2563eb; background: linear-gradient(145deg, #eff6ff, #ffffff);
-            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.22), 0 6px 0 #1d4ed8; transform: translateY(-4px);
-        }
-        .badge { position: absolute; top: 14px; right: 14px; font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
-        .badge-blue { background: #dbeafe; color: #1e40af; }
-        .badge-green { background: #d1fae5; color: #065f46; }
-        .icon-3d {
-            width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; margin-bottom: 12px; color: white; box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
-        .bg-blue-grad { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-        .bg-gold-grad { background: linear-gradient(135deg, #fbbf24, #d97706); }
-        .bg-green-grad { background: linear-gradient(135deg, #34d399, #059669); }
-        .price { font-size: 1.65rem; font-weight: 800; color: #0f172a; margin: 8px 0; }
-        .price span { font-size: 0.85rem; font-weight: 500; color: #64748b; }
-        .desc { font-size: 0.83rem; color: #475569; line-height: 1.45; }
-
-        /* Buttons & Forms */
-        .btn-3d {
-            width: 100%; padding: 15px 20px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700;
-            color: white; cursor: pointer; text-align: center;
-        }
-        .btn-primary { background: linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35), 0 4px 0 #0f172a; }
-        .btn-green { background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35), 0 4px 0 #064e3b; }
-        .panel-box { background: white; border-radius: 22px; padding: 24px; box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08), 0 4px 0 #e2e8f0; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
-        label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
-        input, select, textarea {
-            width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 0.92rem; background: #f8fafc; outline: none;
-        }
-        input:focus, select:focus, textarea:focus { border-color: #2563eb; background: white; }
-
-        .gps-card {
-            background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe;
-            padding: 14px 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin: 16px 0; flex-wrap: wrap; gap: 10px;
-        }
-        .btn-small { background: #1d4ed8; color: white; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-        .summary-box { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 16px; margin: 16px 0; }
-        .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.92rem; }
-        .summary-total { border-top: 2px solid #cbd5e1; padding-top: 10px; margin-top: 8px; font-size: 1.15rem; font-weight: 800; color: #1e3a8a; }
-
-        /* Invoice */
-        .inv-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; flex-wrap: wrap; gap: 12px; }
-        .inv-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem; }
-        .inv-table th { background: #1e3a8a; color: white; padding: 10px 12px; text-align: left; }
-        .inv-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
-        .qr-box { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-top: 16px; flex-wrap: wrap; gap: 12px; }
-        .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; }
-        .hidden { display: none !important; }
-        @media print { .no-print { display: none !important; } body { background: white; padding: 0; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucknow Solar Cleaning Service</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+body{background:linear-gradient(135deg,#e0e7ff 0%,#f8fafc 50%,#fef3c7 100%);min-height:100vh;color:#1e293b;padding-bottom:40px}
+header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#b45309 100%);color:#fff;padding:15px 20px;box-shadow:0 10px 25px rgba(15,23,42,.35);position:sticky;top:0;z-index:100;border-bottom:3px solid #f59e0b}
+.h-in{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-box{width:50px;height:50px;border-radius:14px;background:#fff;padding:4px;box-shadow:0 6px 15px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo-box img,.logo-box svg{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.brand h1{font-size:1.15rem;font-weight:800}
+.brand p{font-size:.78rem;color:#fde68a;margin-top:2px}
+.up-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.9);padding:7px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.08);margin-bottom:18px}
+.t-btn{flex:1;padding:12px 8px;border:none;border-radius:12px;font-weight:700;font-size:.88rem;cursor:pointer;background:transparent;color:#475569;transition:.2s}
+.t-btn.active{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#fff;box-shadow:0 5px 15px rgba(29,78,216,.4),0 3px 0 #0f172a;transform:translateY(-2px)}
+.notice{background:linear-gradient(90deg,#fffbeb,#fef3c7);border-left:5px solid #f59e0b;padding:12px 15px;border-radius:12px;font-size:.86rem;color:#92400e;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:14px 0 22px}
+.card{background:linear-gradient(145deg,#fff,#f8fafc);border-radius:20px;padding:20px;position:relative;cursor:pointer;border:2px solid #e2e8f0;box-shadow:0 10px 20px rgba(15,23,42,.08),0 5px 0 #cbd5e1;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.card.sel{border-color:#2563eb;background:linear-gradient(145deg,#eff6ff,#fff);box-shadow:0 14px 28px rgba(37,99,235,.22),0 6px 0 #1d4ed8;transform:translateY(-3px)}
+.badge{position:absolute;top:14px;right:14px;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:20px}
+.b-blue{background:#dbeafe;color:#1e40af}
+.b-green{background:#d1fae5;color:#065f46}
+.ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:10px;color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.g-blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.g-gold{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.g-green{background:linear-gradient(135deg,#34d399,#059669)}
+.price{font-size:1.6rem;font-weight:800;color:#0f172a;margin:6px 0}
+.price span{font-size:.82rem;font-weight:500;color:#64748b}
+.desc{font-size:.82rem;color:#475569;line-height:1.4}
+.btn{width:100%;padding:14px 18px;border:none;border-radius:14px;font-size:.98rem;font-weight:700;color:#fff;cursor:pointer;text-align:center}
+.btn-p{background:linear-gradient(135deg,#2563eb,#1e3a8a);box-shadow:0 8px 18px rgba(29,78,216,.35),0 4px 0 #0f172a}
+.btn-g{background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 8px 18px rgba(16,185,129,.35),0 4px 0 #064e3b}
+.btn-t{background:linear-gradient(135deg,#0d9488,#115e59);box-shadow:0 8px 18px rgba(13,148,136,.35),0 4px 0 #134e4a}
+.btn-d{background:linear-gradient(135deg,#334155,#0f172a);box-shadow:0 8px 18px rgba(15,23,42,.35),0 4px 0 #020617}
+.box{background:#fff;border-radius:20px;padding:22px;box-shadow:0 14px 30px rgba(15,23,42,.08),0 4px 0 #e2e8f0;margin-bottom:16px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0}
+label{display:block;font-size:.8rem;font-weight:700;color:#334155;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:2px solid #e2e8f0;font-size:.9rem;background:#f8fafc;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2563eb;background:#fff}
+.gps{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;padding:13px 15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;flex-wrap:wrap;gap:10px}
+.btn-s{background:#1d4ed8;color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:.8rem;cursor:pointer}
+.sum{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:15px;margin:14px 0}
+.s-row{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.9rem}
+.s-tot{border-top:2px solid #cbd5e1;padding-top:9px;margin-top:7px;font-size:1.12rem;font-weight:800;color:#1e3a8a}
+.inv-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e2e8f0;padding-bottom:14px;flex-wrap:wrap;gap:10px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+th{background:#1e3a8a;color:#fff;padding:10px;text-align:left}
+td{padding:11px 10px;border-bottom:1px solid #e2e8f0}
+.qr-box{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:14px;margin-top:14px;flex-wrap:wrap;gap:12px}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:16px}
+.hidden{display:none!important}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.box{box-shadow:none;border:1px solid #ccc}}
+</style>
 </head>
 <body>
 
-    <header class="no-print">
-        <div class="header-inner">
-            <div class="brand">
-                <div class="logo-box" id="header-logo-container">
-                    <svg viewBox="0 0 64 64" fill="none">
-                        <circle cx="32" cy="32" r="14" fill="#F59E0B"/>
-                        <path d="M32 6V12M32 52V58M6 32H12M52 32H58M13.6 13.6L17.8 17.8M46.2 46.2L50.4 50.4M50.4 13.6L46.2 17.8M17.8 46.2L13.6 50.4" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-                        <rect x="16" y="34" width="32" height="18" rx="3" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1>Lucknow Solar Cleaning Service</h1>
-                    <p>📍 Alambagh, Lucknow | 📞 7007888944</p>
-                </div>
-            </div>
-            <label class="upload-btn">
-                📷 Logo बदलें
-                <input type="file" accept="image/*" class="hidden" onchange="updateLogo(event)">
-            </label>
-        </div>
-    </header>
+<header class="no-print">
+  <div class="h-in">
+    <div class="brand">
+      <div class="logo-box" id="h-logo">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="24" r="10" fill="#F59E0B"/>
+          <path d="M32 6V10M32 38V42M14 24H18M46 24H50M19 11L22 14M42 34L45 37M45 11L42 14M22 34L19 37" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="14" y="34" width="36" height="20" rx="4" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>
+          <path d="M26 34V54M38 34V54M14 44H50" stroke="#93C5FD" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Lucknow Solar Cleaning Service</h1>
+        <p>📍 Alambagh, Lucknow | 📞 7007888944</p>
+      </div>
+    </div>
+    <label class="up-btn">📷 Logo बदलें<input type="file" accept="image/*" class="hidden" onchange="upLogo(event)"></label>
+  </div>
+</header>
 
-    <div class="container">
-        <div class="tabs no-print">
-            <button onclick="switchTab('services')" id="tab-services" class="tab-btn active">1. सर्विस चुनें</button>
-            <button onclick="switchTab('booking')" id="tab-booking" class="tab-btn">2. बुकिंग डिटेल्स</button>
-            <button onclick="switchTab('invoice')" id="tab-invoice" class="tab-btn">3. डिजिटल बिल</button>
-        </div>
+<div class="wrap">
+  <div class="tabs no-print">
+    <button onclick="goTab('services')" id="tab-services" class="t-btn active">1. सर्विस चुनें</button>
+    <button onclick="goTab('booking')" id="tab-booking" class="t-btn">2. बुकिंग डिटेल्स</button>
+    <button onclick="goTab('invoice')" id="tab-invoice" class="t-btn">3. डिजिटल बिल</button>
+  </div>
 
-        <!-- SECTION 1 -->
-        <div id="section-services">
-            <div class="notice">
-                ℹ️ <strong>बुकिंग नियम:</strong> Same-day बुकिंग उपलब्ध नहीं है। बुकिंग के बाद शाम <strong>7:00 PM</strong> के बाद कॉल पर समय कन्फर्म किया जाएगा।
-            </div>
+  <!-- TAB 1: SERVICES -->
+  <div id="sec-services">
+    <div class="notice">ℹ️ <strong>बुकिंग नियम:</strong> Same-day बुकिंग उपलब्ध नहीं है। बुकिंग के बाद शाम <strong>7:00 PM</strong> के बाद कॉल पर समय कन्फर्म किया जाएगा।</div>
+    <h2 style="font-size:1.1rem;color:#0f172a">हमारी सर्विसेज चुनें:</h2>
 
-            <h2 style="font-size: 1.15rem; color: #0f172a;">हमारी सर्विसेज चुनें:</h2>
+    <div class="grid3">
+      <div onclick="pickPlan('3kw',500,'Up to 3kW Solar Cleaning (Fixed)')" id="c-3kw" class="card sel">
+        <span class="badge b-blue">Popular</span>
+        <div class="ico g-blue">☀️</div>
+        <h3>3kW तक सोलर सफाई</h3>
+        <div class="price">₹500 <span>/ विजिट</span></div>
+        <p class="desc">ऑन-डिमांड सिंगल विजिट, सॉफ्ट ब्रश और वाटर वॉश के साथ पूरी सफाई।</p>
+      </div>
 
-            <div class="grid-3">
-                <div onclick="selectPlan('3kw', 500, 'Up to 3kW Solar Cleaning (Fixed)')" id="card-3kw" class="card-3d selected">
-                    <span class="badge badge-blue">Popular</span>
-                    <div class="icon-3d bg-blue-grad">☀️</div>
-                    <h3>3kW तक सोलर सफाई</h3>
-                    <div class="price">₹500 <span>/ विजिट</span></div>
-                    <p class="desc">ऑन-डिमांड सिंगल विजिट, सॉफ्ट ब्रश और वाटर वॉश के साथ पूरी सफाई।</p>
-                </div>
+      <div onclick="pickPlan('above3kw',100,'Above 3kW Solar Cleaning (Per Panel)')" id="c-above3kw" class="card">
+        <div class="ico g-gold">⚡</div>
+        <h3>3kW से ऊपर (प्रति पैनल)</h3>
+        <div class="price">₹100 <span>/ पैनल</span></div>
+        <p class="desc">बड़े घरेलू या कमर्शियल सोलर प्लांट के लिए प्रति पैनल रेट।</p>
+      </div>
 
+      <div onclick="pickPlan('annual',5000,'Annual Plan: 12 Cleanings (Pay for 10, 2 Free)')" id="c-annual" class="card">
+        <span class="badge b-green">2 Free!</span>
+        <div class="ico g-green">📅</div>
+        <h3>सालाना प्लान (12 सफाई)</h3>
+        <div class="price">10 के पैसे <span>+ 2 फ्री</span></div>
+        <p class="desc">साल में 12 बार सफाई (हर महीने), 2 सर्विस बिल्कुल मुफ्त।</p>
+      </div>
+    </div>
+
+    <div id="p-box" class="box hidden">
+      <label>कुल सोलर पैनल की संख्या लिखें:</label>
+      <input type="number" id="p-count" value="10" min="1" oninput="calc()">
+      <p id="a-note" class="hidden" style="font-size:.78rem;color:#059669;margin-top:6px">* 3kW तक ₹5,000 (10x₹500) या बड़े प्लांट पर 10 सर्विस के पैसे में 12 सफाई।</p>
+    </div>
+
+    <button onclick="goTab('booking')" class="btn btn-p">आगे बढ़ें (बुकिंग करें) ➔</button>
+  </div>
+
+  <!-- TAB 2: BOOKING -->
+  <div id="sec-booking" class="box hidden">
+    <h2 style="font-size:1.1rem;border-bottom:2px solid #f1f5f9;padding-bottom:10px">कस्टमर और लोकेशन विवरण</h2>
+    <div class="f-grid">
+      <div><label>कस्टमर का नाम *</label><input type="text" id="cname" placeholder="उदा. राहुल शर्मा"></div>
+      <div><label>मोबाइल / WhatsApp नंबर *</label><input type="tel" id="cphone" placeholder="10 अंकों का नंबर"></div>
+      <div><label>सर्विस की तारीख (कल या बाद की) *</label><input type="date" id="sdate"></div>
+      <div>
+        <label>लखनऊ का क्षेत्र (Area) *</label>
+        <select id="area" onchange="calc()">
+          <option value="0">Alambagh (0 km - No Fuel Charge)</option>
+          <option value="0">Krishna Nagar (3 km - No Fuel Charge)</option>
