@@ -3,141 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucknow Solar Cleaning Service - Digital App</title>
-    <script src="https://tailwindcss.com"></script>
-    <link href="https://cloudflare.com" rel="stylesheet">
+    <title>Lucknow Solar Cleaning Service - 3D Digital App</title>
     <style>
-        @import url('https://googleapis.com');
-        body { font-family: 'Poppins', sans-serif; background-color: #f3f4f6; }
-        @media print {
-            .no-print { display: none !important; }
-            #invoice-section { box-shadow: none !important; border: 1px solid #ddd; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #fef3c7 100%); min-height: 100vh; color: #1e293b; padding-bottom: 50px; }
+
+        /* 3D Header */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #b45309 100%);
+            color: white; padding: 16px 20px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+            position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #f59e0b;
         }
+        .header-inner { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo-box {
+            width: 52px; height: 52px; border-radius: 14px; background: white; padding: 4px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .logo-box img, .logo-box svg { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+        .brand h1 { font-size: 1.2rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .brand p { font-size: 0.8rem; color: #fde68a; margin-top: 2px; }
+        .upload-btn {
+            background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+            color: white; padding: 8px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+        }
+
+        /* 3D Tabs */
+        .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+        .tabs {
+            display: flex; gap: 10px; background: rgba(255,255,255,0.9); padding: 8px; border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08); margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1; padding: 12px 10px; border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+            cursor: pointer; background: transparent; color: #475569; transition: 0.25s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: white;
+            box-shadow: 0 6px 15px rgba(29, 78, 216, 0.4), 0 3px 0 #0f172a; transform: translateY(-2px);
+        }
+
+        .notice {
+            background: linear-gradient(90deg, #fffbeb, #fef3c7); border-left: 5px solid #f59e0b;
+            padding: 14px 16px; border-radius: 12px; font-size: 0.88rem; color: #92400e; margin-bottom: 20px;
+        }
+
+        /* 3D Cards */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 16px 0 24px; }
+        .card-3d {
+            background: linear-gradient(145deg, #ffffff, #f8fafc); border-radius: 20px; padding: 22px; position: relative; cursor: pointer;
+            border: 2px solid #e2e8f0; box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08), 0 5px 0 #cbd5e1; transition: 0.25s;
+        }
+        .card-3d:hover { transform: translateY(-5px); }
+        .card-3d.selected {
+            border-color: #2563eb; background: linear-gradient(145deg, #eff6ff, #ffffff);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.22), 0 6px 0 #1d4ed8; transform: translateY(-4px);
+        }
+        .badge { position: absolute; top: 14px; right: 14px; font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .icon-3d {
+            width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 12px; color: white; box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .bg-blue-grad { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bg-gold-grad { background: linear-gradient(135deg, #fbbf24, #d97706); }
+        .bg-green-grad { background: linear-gradient(135deg, #34d399, #059669); }
+        .price { font-size: 1.65rem; font-weight: 800; color: #0f172a; margin: 8px 0; }
+        .price span { font-size: 0.85rem; font-weight: 500; color: #64748b; }
+        .desc { font-size: 0.83rem; color: #475569; line-height: 1.45; }
+
+        /* Buttons & Forms */
+        .btn-3d {
+            width: 100%; padding: 15px 20px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700;
+            color: white; cursor: pointer; text-align: center;
+        }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35), 0 4px 0 #0f172a; }
+        .btn-green { background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35), 0 4px 0 #064e3b; }
+        .panel-box { background: white; border-radius: 22px; padding: 24px; box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08), 0 4px 0 #e2e8f0; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+        label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
+        input, select, textarea {
+            width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 0.92rem; background: #f8fafc; outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #2563eb; background: white; }
+
+        .gps-card {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe;
+            padding: 14px 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin: 16px 0; flex-wrap: wrap; gap: 10px;
+        }
+        .btn-small { background: #1d4ed8; color: white; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+        .summary-box { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 16px; margin: 16px 0; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.92rem; }
+        .summary-total { border-top: 2px solid #cbd5e1; padding-top: 10px; margin-top: 8px; font-size: 1.15rem; font-weight: 800; color: #1e3a8a; }
+
+        /* Invoice */
+        .inv-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+        .inv-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem; }
+        .inv-table th { background: #1e3a8a; color: white; padding: 10px 12px; text-align: left; }
+        .inv-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .qr-box { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-top: 16px; flex-wrap: wrap; gap: 12px; }
+        .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; }
+        .hidden { display: none !important; }
+        @media print { .no-print { display: none !important; } body { background: white; padding: 0; } }
     </style>
 </head>
-<body class="text-gray-800">
+<body>
 
-    <!-- Top Header -->
-    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-amber-600 text-white p-4 shadow-lg sticky top-0 z-50 no-print">
-        <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <img id="header-logo" src="https://flaticon.com" alt="Logo" class="w-10 h-10 rounded-full bg-white p-1 object-cover">
+    <header class="no-print">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="logo-box" id="header-logo-container">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="14" fill="#F59E0B"/>
+                        <path d="M32 6V12M32 52V58M6 32H12M52 32H58M13.6 13.6L17.8 17.8M46.2 46.2L50.4 50.4M50.4 13.6L46.2 17.8M17.8 46.2L13.6 50.4" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="16" y="34" width="32" height="18" rx="3" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                </div>
                 <div>
-                    <h1 class="font-bold text-lg leading-tight">Lucknow Solar Cleaning Service</h1>
-                    <p class="text-xs text-amber-200"><i class="fas fa-map-marker-alt"></i> Alambagh, Lucknow | 📞 7007888944</p>
+                    <h1>Lucknow Solar Cleaning Service</h1>
+                    <p>📍 Alambagh, Lucknow | 📞 7007888944</p>
                 </div>
             </div>
-            <label class="cursor-pointer bg-white/20 hover:bg-white/30 text-xs px-3 py-1.5 rounded-lg transition">
-                <i class="fas fa-upload"></i> Logo बदलें
-                <input type="file" id="logo-upload" accept="image/*" class="hidden" onchange="updateLogo(event)">
+            <label class="upload-btn">
+                📷 Logo बदलें
+                <input type="file" accept="image/*" class="hidden" onchange="updateLogo(event)">
             </label>
         </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-4xl mx-auto mt-4 px-4 no-print">
-        <div class="flex bg-white rounded-xl p-1 shadow-sm">
-            <button onclick="switchTab('services')" id="tab-services" class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-blue-900 text-white transition">1. सर्विस चुनें</button>
-            <button onclick="switchTab('booking')" id="tab-booking" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-600 hover:bg-gray-100 transition">2. बुकिंग डिटेल्स</button>
-            <button onclick="switchTab('invoice')" id="tab-invoice" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-600 hover:bg-gray-100 transition">3. डिजिटल बिल</button>
-        </div>
-    </div>
-
-    <!-- Main Container -->
-    <main class="max-w-4xl mx-auto p-4 pb-24">
-
-        <!-- SECTION 1: SERVICES -->
-        <div id="section-services" class="space-y-4">
-            <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg text-sm text-amber-900">
-                <i class="fas fa-info-circle"></i> <strong>नियम:</strong> Same-day बुकिंग उपलब्ध नहीं है। बुकिंग के बाद शाम <strong>7:00 PM</strong> के बाद कॉल पर समय कन्फर्म किया जाएगा।
-            </div>
-
-            <h2 class="text-lg font-bold text-gray-800">हमारी सर्विसेज चुनें:</h2>
-
-            <div class="grid md:grid-cols-3 gap-4">
-                <!-- Plan 1 -->
-                <div onclick="selectPlan('3kw', 500, 'Up to 3kW Solar Cleaning (Fixed)')" id="card-3kw" class="plan-card cursor-pointer bg-white p-5 rounded-2xl shadow-sm border-2 border-blue-600 relative transition hover:shadow-md">
-                    <span class="absolute top-3 right-3 bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">Popular</span>
-                    <div class="text-blue-600 text-2xl mb-2"><i class="fas fa-solar-panel"></i></div>
-                    <h3 class="font-bold text-base">3kW तक सोलर सफाई</h3>
-                    <p class="text-2xl font-bold text-gray-900 my-2">₹500 <span class="text-xs font-normal text-gray-500">/ विजिट</span></p>
-                    <p class="text-xs text-gray-500">ऑन-डिमांड सिंगल विजिट, सॉफ्ट ब्रश और वाटर वॉश के साथ।</p>
-                </div>
-
-                <!-- Plan 2 -->
-                <div onclick="selectPlan('above3kw', 100, 'Above 3kW Solar Cleaning (Per Panel)')" id="card-above3kw" class="plan-card cursor-pointer bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent transition hover:shadow-md">
-                    <div class="text-amber-500 text-2xl mb-2"><i class="fas fa-th"></i></div>
-                    <h3 class="font-bold text-base">3kW से ऊपर (प्रति पैनल)</h3>
-                    <p class="text-2xl font-bold text-gray-900 my-2">₹100 <span class="text-xs font-normal text-gray-500">/ पैनल</span></p>
-                    <p class="text-xs text-gray-500">बड़े घरेलू या कमर्शियल सोलर प्लांट के लिए प्रति पैनल रेट।</p>
-                </div>
-
-                <!-- Plan 3 -->
-                <div onclick="selectPlan('annual', 5000, 'Annual Plan (12 Cleanings - Pay for 10, 2 Free)')" id="card-annual" class="plan-card cursor-pointer bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent relative transition hover:shadow-md">
-                    <span class="absolute top-3 right-3 bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">2 Free!</span>
-                    <div class="text-green-600 text-2xl mb-2"><i class="fas fa-calendar-check"></i></div>
-                    <h3 class="font-bold text-base">सालाना प्लान (12 सफाई)</h3>
-                    <p class="text-2xl font-bold text-gray-900 my-2">10 के पैसे <span class="text-xs font-normal text-green-600 font-bold">+ 2 फ्री</span></p>
-                    <p class="text-xs text-gray-500">साल में 12 बार सफाई (हर महीने), 2 सर्विस बिल्कुल मुफ्त।</p>
-                </div>
-            </div>
-
-            <!-- Panel Count Input -->
-            <div id="panel-input-box" class="hidden bg-white p-4 rounded-xl shadow-sm border border-gray-200">
-                <label class="block text-sm font-semibold mb-1">कुल सोलर पैनल की संख्या लिखें:</label>
-                <input type="number" id="panel-count" value="10" min="1" oninput="calculateTotal()" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                <p id="annual-note" class="text-xs text-green-700 mt-1 hidden">* 3kW तक ₹5,000 (10x₹500) या पैनल के हिसाब से 10 सर्विस का चार्ज।</p>
-            </div>
-
-            <button onclick="switchTab('booking')" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl shadow-md transition">
-                आगे बढ़ें (बुकिंग करें) <i class="fas fa-arrow-right ml-2"></i>
-            </button>
+    <div class="container">
+        <div class="tabs no-print">
+            <button onclick="switchTab('services')" id="tab-services" class="tab-btn active">1. सर्विस चुनें</button>
+            <button onclick="switchTab('booking')" id="tab-booking" class="tab-btn">2. बुकिंग डिटेल्स</button>
+            <button onclick="switchTab('invoice')" id="tab-invoice" class="tab-btn">3. डिजिटल बिल</button>
         </div>
 
-        <!-- SECTION 2: BOOKING FORM -->
-        <div id="section-booking" class="hidden space-y-4 bg-white p-6 rounded-2xl shadow-sm">
-            <h2 class="text-lg font-bold text-gray-800 border-b pb-2">कस्टमर और लोकेशन विवरण</h2>
-            
-            <div class="grid md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold text-gray-600 mb-1">कस्टमर का नाम *</label>
-                    <input type="text" id="cust-name" placeholder="उदा. राहुल शर्मा" class="w-full p-2.5 border rounded-lg text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gray-600 mb-1">मोबाइल / WhatsApp नंबर *</label>
-                    <input type="tel" id="cust-phone" placeholder="10 अंकों का नंबर" class="w-full p-2.5 border rounded-lg text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gray-600 mb-1">सर्विस की तारीख (कल या बाद की) *</label>
-                    <input type="date" id="service-date" class="w-full p-2.5 border rounded-lg text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gray-600 mb-1">लखनऊ का क्षेत्र (Area) *</label>
-                    <select id="area-select" onchange="calculateTotal()" class="w-full p-2.5 border rounded-lg text-sm bg-white">
-                        <option value="0">Alambagh (0 km - No Fuel Charge)</option>
-                        <option value="0">Krishna Nagar (3 km - No Fuel Charge)</option>
-                        <option value="0">Transport Nagar (4 km - No Fuel Charge)</option>
-                        <option value="0">Ashiyana / LDA Colony (4.5 km - No Fuel Charge)</option>
-                        <option value="0">Charbagh / Husainganj (5 km - No Fuel Charge)</option>
-                        <option value="100">Gomti Nagar (14 km - ₹100 Fuel Charge)</option>
-                        <option value="100">Indira Nagar (15 km - ₹100 Fuel Charge)</option>
-                        <option value="100">Aliganj / Jankipuram (16 km - ₹100 Fuel Charge)</option>
-                        <option value="100">Hazratganj / Mahanagar (9 km - ₹100 Fuel Charge)</option>
-                        <option value="100">Rajajipuram / Chowk (8 km - ₹100 Fuel Charge)</option>
-                        <option value="100">Other Lucknow Area (>5.5 km - ₹100 Fuel Charge)</option>
-                    </select>
-                </div>
+        <!-- SECTION 1 -->
+        <div id="section-services">
+            <div class="notice">
+                ℹ️ <strong>बुकिंग नियम:</strong> Same-day बुकिंग उपलब्ध नहीं है। बुकिंग के बाद शाम <strong>7:00 PM</strong> के बाद कॉल पर समय कन्फर्म किया जाएगा।
             </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">पूरा पता (House No, Street, Landmark)</label>
-                <textarea id="cust-address" rows="2" placeholder="पूरा पता लिखें..." class="w-full p-2.5 border rounded-lg text-sm"></textarea>
-            </div>
+            <h2 style="font-size: 1.15rem; color: #0f172a;">हमारी सर्विसेज चुनें:</h2>
 
-            <!-- GPS Location Button -->
-            <div class="bg-blue-50 p-3 rounded-xl flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-bold text-blue-900">ग्राहक की लाइव GPS लोकेशन</p>
-                    <p id="gps-status" class="text-xs text-gray-600">लोकेशन पिन करने के लिए बटन दबाएं</p>
+            <div class="grid-3">
+                <div onclick="selectPlan('3kw', 500, 'Up to 3kW Solar Cleaning (Fixed)')" id="card-3kw" class="card-3d selected">
+                    <span class="badge badge-blue">Popular</span>
+                    <div class="icon-3d bg-blue-grad">☀️</div>
+                    <h3>3kW तक सोलर सफाई</h3>
+                    <div class="price">₹500 <span>/ विजिट</span></div>
+                    <p class="desc">ऑन-डिमांड सिंगल विजिट, सॉफ्ट ब्रश और वाटर वॉश के साथ पूरी सफाई।</p>
                 </div>
-                <button type="button" onclick="getGPS()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+
