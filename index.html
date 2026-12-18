@@ -303,6 +303,161 @@ function wa(w) {
 </script>
 </body>
 </html>
+  <div id="si" class="hid">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;border-bottom:2px solid #e2e8f0;padding-bottom:12px;flex-wrap:wrap;gap:10px">
+        <div class="brand">
+          <div class="lbox" id="il" style="border:1px solid #cbd5e1">☀️</div>
+          <div>
+            <h2 style="font-size:17px;color:#1e3a8a">Lucknow Solar Cleaning Service</h2>
+            <p style="font-size:12px;color:#64748b">566/29gha Jai Prakash Nagar, Alambagh, Lucknow<br>Mob: +91 7007888944</p>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <span class="bdg" style="position:static">DIGITAL BILL</span>
+          <p id="ino" style="font-size:13px;font-weight:700;margin-top:6px">INV-#1001</p>
+          <p id="idt" style="font-size:12px;color:#64748b">Date: --</p>
+        </div>
+      </div>
+      <div class="fg" style="font-size:13px">
+        <div>
+          <p style="color:#94a3b8;font-weight:700">BILL TO:</p>
+          <p id="icn" style="font-weight:800;font-size:15px">--</p>
+          <p id="icp">--</p>
+          <p id="ica">--</p>
+          <p id="igp" style="margin-top:4px;color:#2563eb;font-weight:700;cursor:pointer"></p>
+        </div>
+        <div style="text-align:right">
+          <p style="color:#94a3b8;font-weight:700">SERVICE SCHEDULE:</p>
+          <p id="isd" style="font-weight:800;color:#1e3a8a">--</p>
+          <p style="color:#b45309;font-weight:700;margin-top:4px">Call Confirmation: After 7:00 PM</p>
+        </div>
+      </div>
+      <div style="margin:14px 0;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;font-size:14px">
+        <div style="background:#1e3a8a;color:#fff;padding:9px 12px;display:flex;justify-content:space-between;font-weight:700">
+          <span>विवरण (Description)</span><span>राशि (Amount)</span>
+        </div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between">
+          <span id="ipl">Solar Cleaning Service</span><b id="iba">₹500</b>
+        </div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between">
+          <span id="iar">Fuel / Conveyance Charge</span><b id="ifa">₹0</b>
+        </div>
+        <div style="background:#eff6ff;padding:11px 12px;display:flex;justify-content:space-between;font-weight:800;color:#1e3a8a;font-size:16px">
+          <span>कुल राशि (Grand Total)</span><span id="ito">₹500</span>
+        </div>
+      </div>
+      <div class="qrb">
+        <div style="font-size:13px;line-height:1.5">
+          <p style="font-weight:800">💳 ऑनलाइन पेमेंट (UPI / QR)</p>
+          <p>Bank: <b>Union Bank of India</b></p>
+          <p>UPI ID: <b style="color:#1d4ed8;font-family:monospace">7007888944@uboi</b></p>
+          <p style="font-size:11px;color:#64748b">किसी भी UPI ऐप से स्कैन करें।</p>
+        </div>
+        <img id="qr" src="" alt="UPI QR" style="width:95px;height:95px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:4px">
+      </div>
+    </div>
+    <div class="ag np">
+      <button type="button" onclick="wa('c')" class="btn bg">📲 कंपनी को भेजें (7007888944)</button>
+      <button type="button" onclick="wa('u')" class="btn bt">💬 कस्टमर को बिल भेजें</button>
+      <button type="button" onclick="window.print()" class="btn bd">🖨️ PDF डाउनलोड / प्रिंट</button>
+    </div>
+  </div>
+</div>
+<script>
+var pl='3kw', pt='Up to 3kW Solar Cleaning (Fixed)', ba=500, fu=0, to=500, gp='';
+var H = 'https:' + '//';
+window.onload=function(){
+  var t=new Date(); t.setDate(t.getDate()+1);
+  var m=t.toISOString().split('T')[0];
+  var d=document.getElementById('sd'); if(d){d.min=m; d.value=m;} cal();
+};
+function gt(x){
+  ['s','b','i'].forEach(function(k){
+    var el=document.getElementById('s'+k), tb=document.getElementById('t'+k);
+    if(el) el.classList.add('hid');
+    if(tb) tb.classList.remove('act');
+  });
+  var sel=document.getElementById('s'+x), stb=document.getElementById('t'+x);
+  if(sel) sel.classList.remove('hid');
+  if(stb) stb.classList.add('act');
+}
+function pp(p,t){
+  pl=p; pt=t;
+  ['c3','cab','can'].forEach(function(k){document.getElementById(k).classList.remove('sel');});
+  document.getElementById(p==='3kw'?'c3':p==='ab3'?'cab':'can').classList.add('sel');
+  document.getElementById('pb').classList.toggle('hid',p==='3kw');
+  document.getElementById('an').classList.toggle('hid',p!=='ann');
+  cal();
+}
+function cal(){
+  var n=parseInt(document.getElementById('pc').value)||1;
+  fu=parseInt(document.getElementById('ar').value)||0;
+  if(pl==='3kw'){ba=500;}
+  else if(pl==='ab3'){ba=n*100; pt='Above 3kW ('+n+' Panels x ₹100)';}
+  else{ba=n<=6?5000:n*1000; pt='Annual Plan: 12 Cleanings ('+n+' Panels - 10 Paid, 2 Free)';}
+  to=ba+fu;
+  document.getElementById('sb1').innerText='₹'+ba;
+  document.getElementById('sf1').innerText='₹'+fu;
+  document.getElementById('st1').innerText='₹'+to;
+}
+function gg(){
+  var s=document.getElementById('gs');
+  if(!navigator.geolocation){s.innerText='GPS सपोर्ट नहीं है'; return;}
+  s.innerText='लोकेशन निकल रही है...';
+  navigator.geolocation.getCurrentPosition(function(p){
+    gp=H+'maps.google'+'.com/?q='+p.coords.latitude+','+p.coords.longitude;
+    s.innerHTML='<b style="color:#059669">✓ लोकेशन सेव हो गई!</b>';
+  },function(){s.innerText='अनुमति नहीं मिली, पता लिख दें';});
+}
+function ul(e){
+  var f=e.target.files[0];
+  if(f){
+    var r=new FileReader();
+    r.onload=function(v){
+      var im='<img src="'+v.target.result+'" alt="Logo">';
+      document.getElementById('hl').innerHTML=im;
+      document.getElementById('il').innerHTML=im;
+    };
+    r.readAsDataURL(f);
+  }
+}
+function mb(){
+  var nm=document.getElementById('cn').value.trim(), ph=document.getElementById('cp').value.trim(), dt=document.getElementById('sd').value;
+  var sel=document.getElementById('ar'), ar=sel.options[sel.selectedIndex].text, ad=document.getElementById('ca').value.trim();
+  if(!nm||!ph||!dt){alert('कृपया नाम, मोबाइल और तारीख भरें!'); return;}
+  document.getElementById('ino').innerText='INV-#'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('idt').innerText='Date: '+new Date().toLocaleDateString('en-IN');
+  document.getElementById('icn').innerText=nm;
+  document.getElementById('icp').innerText='Mob: '+ph;
+  document.getElementById('ica').innerText=ad?ad+' ('+ar.split('(')[0].trim()+')':ar;
+  document.getElementById('isd').innerText='Service Date: '+dt;
+  document.getElementById('ipl').innerText=pt;
+  document.getElementById('iba').innerText='₹'+ba;
+  document.getElementById('iar').innerText='Fuel: '+ar;
+  document.getElementById('ifa').innerText='₹'+fu;
+  document.getElementById('ito').innerText='₹'+to;
+  if(gp){
+    var g=document.getElementById('igp'); g.innerText='📍 Google Maps Location';
+    g.onclick=function(){window.open(gp,'_blank');};
+  }
+  var up='upi://pay?pa=7007888944@uboi&pn=Lucknow%20Solar%20Cleaning%20Service&am='+to+'&cu=INR';
+  document.getElementById('qr').src=H+'api.qrserver'+'.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(up);
+  gt('i');
+}
+function wa(w){
+  var nm=document.getElementById('cn').value.trim(), ph=document.getElementById('cp').value.trim(), dt=document.getElementById('sd').value, ad=document.getElementById('ica').innerText;
+  var m='*☀️ LUCKNOW SOLAR CLEANING SERVICE*\n_Alambagh, Lucknow | 7007888944_\n----------------\n';
+  m+='*कस्टमर:* '+nm+'\n*मोबाइल:* '+ph+'\n*तारीख:* '+dt+'\n*सर्विस:* '+pt+'\n*पता:* '+ad+'\n';
+  if(gp) m+='*GPS:* '+gp+'\n';
+  m+='----------------\n*सर्विस चार्ज:* ₹'+ba+'\n*फ्यूल चार्ज:* ₹'+fu+'\n*कुल बिल: ₹'+to+'*\n----------------\n';
+  m+='💳 *UPI:* 7007888944@uboi (Union Bank)\n📞 *नोट:* शाम 7:00 PM के बाद कॉल पर समय कन्फर्म किया जाएगा।';
+  var num=(w==='c')?'917007888944':'91'+ph.replace(/\D/g,'').slice(-10);
+  window.open(H+'wa'+'.me/'+num+'?text='+encodeURIComponent(m),'_blank');
+}
+</script>
+</body>
+</html>
 
     <div class="box">
       <div style="display:flex;justify-content:space-between;border-bottom:2px solid #e2e8f0;padding-bottom:12px;flex-wrap:wrap;gap:10px">
